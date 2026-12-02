@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Privacy Policy — JohnnyEnterprise Event Rentals</title>
+    <meta name="description" content="Privacy Policy for JohnnyEnterprise Event Rentals — what information we collect when you request a booking or quote, and how we use it." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      a { min-height: 2rem; display: inline-flex; align-items: center; }
+
+      :root{
+        --bg:#f7f7f5;
+        --surface:#ffffff;
+        --surface-2:#efefec;
+        --ink:#141414;
+        --ink-soft:#3d3d3a;
+        --muted:#6f6f6a;
+        --line:#dcdcd6;
+        --black:#111111;
+        --on-black:#ffffff;
+        --radius:14px;
+        --shadow:0 10px 30px rgba(20,20,20,.08);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#121212;
+          --surface:#1c1c1a;
+          --surface-2:#242422;
+          --ink:#f2f2ee;
+          --ink-soft:#d8d8d2;
+          --muted:#a3a39c;
+          --line:#333331;
+          --black:#f2f2ee;
+          --on-black:#111111;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size:17px;
+        line-height:1.6;
+      }
+      .wrap{
+        max-width:760px;
+        margin:0 auto;
+        padding:28px 20px 56px;
+      }
+
+      /* ---------- Header ---------- */
+      .site-head{
+        text-align:center;
+        padding:18px 0 8px;
+      }
+      .site-head .biz{
+        font-family:"Marcellus", Georgia, serif;
+        font-size:clamp(24px, 5vw, 32px);
+        line-height:1.15;
+        margin:0 0 6px;
+        letter-spacing:.01em;
+      }
+      .site-head .tagline{
+        font-style:italic;
+        color:var(--ink-soft);
+        margin:0;
+        font-size:16.5px;
+      }
+      .rule{
+        width:56px; height:2px; background:var(--ink);
+        margin:22px auto 0; border:0; opacity:.9;
+      }
+
+      /* ---------- Title block ---------- */
+      .doc-head{ padding:30px 0 6px; }
+      .doc-head h1{
+        font-family:"Marcellus", Georgia, serif;
+        font-weight:400;
+        font-size:clamp(30px, 6vw, 42px);
+        line-height:1.12;
+        margin:0 0 10px;
+      }
+      .doc-head .updated{
+        margin:0; color:var(--muted); font-size:15px;
+      }
+      .intro{
+        margin:18px 0 0;
+        color:var(--ink-soft);
+        font-size:17.5px;
+        max-width:38em;
+      }
+
+      /* ---------- Policy card ---------- */
+      .policy{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        box-shadow:var(--shadow);
+        padding:8px 26px 10px;
+        margin-top:28px;
+      }
+      .policy section{
+        padding:20px 0 18px;
+        border-bottom:1px solid var(--line);
+      }
+      .policy section:last-child{ border-bottom:0; }
+      .policy h2{
+        font-family:"Marcellus", Georgia, serif;
+        font-weight:400;
+        font-size:22px;
+        line-height:1.25;
+        margin:0 0 8px;
+      }
+      .policy p{ margin:0 0 10px; color:var(--ink-soft); }
+      .policy p:last-child{ margin-bottom:0; }
+      .policy ul{
+        margin:6px 0 10px; padding-left:22px; color:var(--ink-soft);
+      }
+      .policy li{ margin:4px 0; }
+      .policy strong{ color:var(--ink); }
+
+      .collect-grid{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+        margin:12px 0 4px;
+      }
+      .collect-item{
+        background:var(--surface-2);
+        border-radius:10px;
+        padding:14px 16px;
+      }
+      .collect-item .label{
+        display:block; font-weight:700; color:var(--ink); font-size:15.5px; margin-bottom:2px;
+      }
+      .collect-item .detail{ display:block; color:var(--ink-soft); font-size:15px; line-height:1.45; }
+      @media (max-width:560px){
+        .collect-grid{ grid-template-columns:1fr; }
+        .policy{ padding:4px 20px 6px; }
+      }
+
+      .promise{
+        background:var(--black);
+        color:var(--on-black);
+        border-radius:10px;
+        padding:18px 20px;
+        margin-top:12px;
+      }
+      .promise p{ color:var(--on-black); margin:0; font-size:17px; }
+      .promise strong{ color:var(--on-black); }
+
+      /* ---------- Contact ---------- */
+      .contact-box{
+        margin-top:26px;
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        padding:22px 26px;
+      }
+      .contact-box h2{
+        font-family:"Marcellus", Georgia, serif;
+        font-weight:400; font-size:22px; margin:0 0 6px;
+      }
+      .contact-box p{ margin:0 0 14px; color:var(--ink-soft); }
+      .contact-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+      .btn{
+        text-decoration:none;
+        font-weight:700; font-size:15.5px;
+        padding:10px 18px;
+        border-radius:999px;
+        border:1px solid var(--ink);
+        min-height:44px;
+      }
+      .btn-solid{ background:var(--black); color:var(--on-black); }
+      .btn-outline{ color:var(--ink); background:transparent; }
+
+      /* ---------- Footer ---------- */
+      footer{
+        text-align:center;
+        margin-top:44px;
+        padding-top:26px;
+        border-top:1px solid var(--line);
+      }
+      footer .slogan{
+        font-style:italic; color:var(--ink-soft); margin:0 0 8px; font-size:16.5px;
+      }
+      footer .line{
+        margin:0; color:var(--ink-soft); font-size:15.5px; line-height:1.7;
+      }
+      footer a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+      footer .back{ margin-top:16px; }
+      footer .back a{ font-weight:700; text-decoration:none; }
+      footer .back a:hover{ text-decoration:underline; text-underline-offset:3px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="site-head">
+        <p class="biz">JohnnyEnterprise Event Rentals</p>
+        <p class="tagline">&ldquo;We Set the Scene, You Make the Memories.&rdquo;</p>
+        <hr class="rule" />
+      </header>
+
+      <div class="doc-head">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last updated: December 2, 2026</p>
+        <p class="intro">
+          When you ask us for a quote or book chairs and tables, you share a few details
+          with us so we can help you. This page explains, in plain language, what we
+          collect, why we collect it, and what we never do with it.
+        </p>
+      </div>
+
+      <main class="policy">
+
+        <section aria-labelledby="collect">
+          <h2 id="collect">What we collect</h2>
+          <p>We only collect the information you give us when you request a booking or a quote:</p>
+          <div class="collect-grid">
+            <div class="collect-item">
+              <span class="label">Your name</span>
+              <span class="detail">So we know who the booking is for.</span>
+            </div>
+            <div class="collect-item">
+              <span class="label">Phone number</span>
+              <span class="detail">So we can call or text you about your quote and booking.</span>
+            </div>
+            <div class="collect-item">
+              <span class="label">Email address</span>
+              <span class="detail">So we can follow up with your quote and booking details.</span>
+            </div>
+            <div class="collect-item">
+              <span class="label">Event dates &amp; booking details</span>
+              <span class="detail">Your event date, the items and quantities you need, and your delivery area — so we can check availability and give you an accurate quote.</span>
+            </div>
+          </div>
+          <p>That&rsquo;s it. We don&rsquo;t ask for anything beyond what your booking needs.</p>
+        </section>
+
+        <section aria-labelledby="use">
+          <h2 id="use">How we use it</h2>
+          <p>We use your information for one purpose: <strong>your booking</strong>. That means:</p>
+          <ul>
+            <li>Preparing and sending your quote</li>
+            <li>Confirming availability for your event dates</li>
+            <li>Following up with you by phone or email about your booking</li>
+            <li>Arranging delivery, setup, and pickup for your rental</li>
+          </ul>
+          <p>We don&rsquo;t use your information for unrelated marketing, and we don&rsquo;t send spam.</p>
+        </section>
+
+        <section aria-labelledby="sell">
+          <h2 id="sell">We don&rsquo;t sell your information</h2>
+          <div class="promise">
+            <p><strong>Your information is never sold.</strong> We do not sell, rent, or trade your name, phone number, email, or event details to anyone — for marketing or for any other reason.</p>
+          </div>
+          <p style="margin-top:14px;">
+            We also don&rsquo;t share your information with third parties, except when it is
+            needed to complete your booking (for example, processing a payment you choose
+            to make) or when the law requires it.
+          </p>
+        </section>
+
+        <section aria-labelledby="choices">
+          <h2 id="choices">Your choices</h2>
+          <p>
+            Your information belongs to you. At any time, you can contact us to:
+          </p>
+          <ul>
+            <li>Ask what information we have for your booking</li>
+            <li>Correct anything that&rsquo;s wrong</li>
+            <li>Ask us to delete your information</li>
+          </ul>
+          <p>Just call or email us using the contact details below, and we&rsquo;ll take care of it.</p>
+        </section>
+
+        <section aria-labelledby="changes">
+          <h2 id="changes">Changes to this policy</h2>
+          <p>
+            If we ever change how we handle your information, we will update this page and
+            change the date at the top. The policy posted here is always the current one.
+          </p>
+        </section>
+
+      </main>
+
+      <div class="contact-box">
+        <h2>Questions about your privacy?</h2>
+        <p>Call or email us — we&rsquo;re happy to help.</p>
+        <div class="contact-actions">
+          <a class="btn btn-solid" href="tel:+16787567043">Call (678) 756-7043</a>
+          <a class="btn btn-outline" href="mailto:johnnyb2bseller@gmail.com">johnnyb2bseller@gmail.com</a>
+        </div>
+      </div>
+
+      <footer>
+        <p class="slogan">&ldquo;We Set the Scene, You Make the Memories.&rdquo;</p>
+        <p class="line">
+          JohnnyEnterprise Event Rentals &middot; Chairs &amp; Tables &middot; Conyers, GA 30094 &middot;
+          <a href="tel:+16787567043">(678) 756-7043</a> &middot;
+          <a href="mailto:johnnyb2bseller@gmail.com">johnnyb2bseller@gmail.com</a>
+        </p>
+        <p class="back"><a href="https://jeatlrental.com/">&larr; Back to booking</a></p>
+      </footer>
+
+    </div>
+  </body>
+</html>

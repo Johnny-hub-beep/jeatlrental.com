@@ -190,3 +190,11 @@
       footer .back a{ font-weight:700; text-decoration:none; }
       footer .back a:hover{ text-decoration:underline; text-underline-offset:3px; }
     
+/* Privacy contact pro Dec 12 */
+.privacy-contact-pro{background:linear-gradient(135deg,#12241A,#1E3324);color:#F2F5EC;border:1px solid #2E4A36;border-radius:20px;padding:34px 32px;margin:28px 0;box-shadow:0 18px 40px rgba(18,36,26,.28)}
+.privacy-contact-pro h2{color:#fff;margin:0 0 8px;font-size:28px}
+.privacy-contact-pro p{color:#D8E4CE;margin:0 0 20px}
+.privacy-contact-btns{display:flex;gap:12px;flex-wrap:wrap}
+.pc-call{background:#C8D8B8;color:#12241A;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none}
+.pc-mail{border:1.5px solid #C8D8B8;color:#F2F5EC;padding:13px 26px;border-radius:999px;font-weight:600;text-decoration:none;word-break:break-all}
+@media(max-width:640px){.privacy-contact-btns{flex-direction:column}.pc-call,.pc-mail{text-align:center}}

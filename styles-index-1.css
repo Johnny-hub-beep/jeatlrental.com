@@ -59,6 +59,7 @@
 .brandbar .brand-slogan{color:#1E3324}
       .brandbar-in{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
       .monogram{
+        .monogram img{width:100%;height:100%;object-fit:cover;border-radius:12px}
         width:56px;height:56px;flex:0 0 56px;background:linear-gradient(135deg,#2E5238,#16241A);color:#F2F5EC;
         display:flex;align-items:center;justify-content:center;
         font-family:"Marcellus",Georgia,serif;font-size:23px;letter-spacing:.05em;

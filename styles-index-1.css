@@ -74,9 +74,9 @@
         background:var(--surface);color:var(--ink);transition:transform .06s ease, background .15s ease;
       }
       .btn:active{transform:scale(.98)}
-      .btn-solid{background:var(--accent);color:#16241A;border-color:var(--accent)}
-      .btn-solid:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-      @media (prefers-color-scheme: light){ .btn-solid{color:#F2F5EC} }
+      .btn-solid{background:linear-gradient(135deg,#FF8A00,#F45D00);color:#FFFFFF;border-color:#F45D00;box-shadow:0 8px 22px rgba(244,93,0,.35)}
+.btn-solid:hover{background:linear-gradient(135deg,#FF9A1F,#FF6A00);border-color:#FF6A00;color:#FFFFFF}
+      
       .btn-ghost{border-color:var(--line)}
       .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{outline:3px solid #C8D8B8;outline-offset:2px}
 

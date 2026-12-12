@@ -287,3 +287,13 @@
 .brand-slogan{font-size:15px;margin:8px 0 10px}
 .brand-contact .btn{padding:11px 24px;font-size:16px}
 @media(max-width:640px){.brand-contact .btn{padding:12px 8px;font-size:15px}}
+
+/* Header cut again Dec 12 */
+.topbar{height:30px}
+.brandbar-in{padding:8px 22px 10px}
+.monogram{width:40px;height:40px}
+.brandbar .brand-name{font-size:clamp(18px,2.6vw,24px)}
+.brand-sub{font-size:clamp(11px,1.6vw,14px)}
+.brand-slogan{font-size:13px;margin:6px 0 8px}
+.brand-contact .btn{padding:9px 20px;font-size:15px}
+@media(max-width:640px){.brand-contact .btn{padding:11px 8px;font-size:15px}}

@@ -301,3 +301,7 @@
 /* Logo black transparent Dec 12 */
 .monogram{background:transparent;border-radius:0;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .brand-sub{color:#8A3B00;text-shadow:none}
+
+/* JE white black bg Dec 12 */
+.monogram{background:#0D0D0D;border-radius:10px;padding:6px;object-fit:contain;filter:none}
+.brand-sub{display:inline-block;background:#8A3B00;color:#FFF3E0;-webkit-text-fill-color:#FFF3E0;padding:3px 12px 3px 14px;border-radius:6px;text-shadow:none}

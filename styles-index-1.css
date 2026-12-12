@@ -259,3 +259,6 @@
 .brand-slogan{font-size:clamp(15px,2.2vw,19px);margin:14px 0 16px}
 .brand-contact .btn{padding:12px 26px;font-size:clamp(15px,2vw,18px)}
 @media(max-width:640px){.monogram{width:52px;height:52px}.brandbar-in{padding:14px 18px 18px}}
+
+/* Buttons original Dec 12 */
+.brand-contact .btn{border-radius:999px;padding:10px 20px;font-size:16px;font-weight:600}

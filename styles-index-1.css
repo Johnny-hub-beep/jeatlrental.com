@@ -297,3 +297,7 @@
 .brand-slogan{font-size:13px;margin:6px 0 8px}
 .brand-contact .btn{padding:9px 20px;font-size:15px}
 @media(max-width:640px){.brand-contact .btn{padding:11px 8px;font-size:15px}}
+
+/* Logo black transparent Dec 12 */
+.monogram{background:transparent;border-radius:0;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.brand-sub{color:#8A3B00;text-shadow:none}

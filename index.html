@@ -265,7 +265,15 @@
             </label>
           </div>
 
-          <div class="submit-row">
+          <div class="form-group">
+          <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+            <input type="checkbox" id="agreePolicy" style="width:20px;height:20px;margin-top:2px;flex:none" />
+            <span>I have read and agree to the <a href="delivery-pickup.html" target="_blank" rel="noopener">cancellation and refund policies</a> including the applicable refund deadlines.</span>
+          </label>
+          <p class="err" id="agreeErr">Please agree to the cancellation and refund policies before sending your request.</p>
+        </div>
+
+        <div class="submit-row">
             <button class="btn btn-solid submit-btn" type="submit" id="submitBtn">Request Booking</button>
             <p class="fineprint">No payment is taken here and no prices are shown online. Johnny will call the number you provide with your quote.</p>
           </div>
@@ -479,6 +487,10 @@
           ok = setErr($("custEmail"), $("emailErr"), !emailOk) && ok;
 
 
+          var agreeOk = $("agreePolicy").checked;
+          $("agreeErr").classList.toggle("show", !agreeOk);
+          if (!agreeOk) ok = false;
+
           if (!ok) {
             toast("Please fix the highlighted fields, then try again.");
             var firstBad = document.querySelector(".invalid, .err.show");
@@ -502,6 +514,8 @@
           var notes = $("notes").value.trim();
           if (notes) lines.push("Notes: " + notes);
           lines.push("");
+          var agreeWhen = new Date().toLocaleString("en-US", { timeZone: "America/New_York" }) + " ET";
+          lines.push("Agreed to cancellation and refund policies: Yes — accepted " + agreeWhen);
           lines.push("No prices online — quote to be given by phone at " + BIZ_PHONE_DISPLAY + ".");
           var summary = lines.join("\n");
 

@@ -262,3 +262,10 @@
 
 /* Buttons original Dec 12 */
 .brand-contact .btn{border-radius:999px;padding:10px 20px;font-size:16px;font-weight:600}
+
+/* Buttons exact picture Dec 12 */
+.brand-contact{display:flex;gap:16px;flex-wrap:wrap}
+.brand-contact .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:16px 32px;font-size:19px;font-weight:700;text-decoration:none;line-height:1}
+.btn-call{background:#12241A;color:#fff;border:2px solid #12241A}
+.btn-book{background:#E9EFDD;color:#12241A;border:2px solid #E9EFDD}
+@media(max-width:640px){.brand-contact{flex-wrap:nowrap}.brand-contact .btn{padding:14px 18px;font-size:16px;white-space:nowrap}}

@@ -269,3 +269,11 @@
 .btn-call{background:#12241A;color:#fff;border:2px solid #12241A}
 .btn-book{background:#E9EFDD;color:#12241A;border:2px solid #E9EFDD}
 @media(max-width:640px){.brand-contact{flex-wrap:nowrap}.brand-contact .btn{padding:14px 18px;font-size:16px;white-space:nowrap}}
+
+/* Header brightness mobile Dec 12 */
+.brand-sub{color:#FFF3E0;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+@media(max-width:640px){
+.brand-contact{display:flex;gap:10px;flex-wrap:nowrap;width:100%}
+.brand-contact .btn{flex:1 1 0;min-width:0;justify-content:center;padding:14px 8px;font-size:15px;white-space:nowrap}
+.brand-contact .btn svg{width:17px;height:17px;flex:0 0 auto}
+}

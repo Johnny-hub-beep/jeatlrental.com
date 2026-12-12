@@ -251,17 +251,10 @@
 
           <!-- Payment -->
           <fieldset class="form-group">
-            <legend>4 &middot; How would you like to pay?</legend>
-            <p class="group-note">Pick your preferred method now — payment is arranged after your quote call, once your booking is confirmed. Nothing is charged on this page.</p>
-            <div class="pay-grid" id="payGrid">
-              <label class="pay-opt"><span class="pill"><input type="radio" name="payment" value="Online on this platform" />Online on this platform</span></label>
-              <label class="pay-opt"><span class="pill"><input type="radio" name="payment" value="Zelle" />Zelle</span></label>
-              <label class="pay-opt"><span class="pill"><input type="radio" name="payment" value="PayPal" />PayPal</span></label>
-              <label class="pay-opt"><span class="pill"><input type="radio" name="payment" value="Cash App" />Cash App</span></label>
-              <label class="pay-opt"><span class="pill"><input type="radio" name="payment" value="Apple Pay" />Apple Pay</span></label>
-              <label class="pay-opt"><span class="pill"><input type="radio" name="payment" value="Google Pay" />Google Pay</span></label>
-            </div>
-            <p class="err" id="payErr">Please choose a payment method.</p>
+            <legend>4 &middot; How Payment Works</legend>
+            <p class="group-note">No payment is required when submitting a booking request.</p>
+            <p class="group-note">Once we review your request, we&rsquo;ll contact you with a personalized quote and explain the payment process.</p>
+            <p class="group-note">Your reservation is confirmed once payment arrangements are completed.</p>
           </fieldset>
 
           <!-- Notes -->
@@ -485,9 +478,6 @@
           var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
           ok = setErr($("custEmail"), $("emailErr"), !emailOk) && ok;
 
-          var paySel = document.querySelector('input[name="payment"]:checked');
-          $("payErr").classList.toggle("show", !paySel);
-          if (!paySel) ok = false;
 
           if (!ok) {
             toast("Please fix the highlighted fields, then try again.");
@@ -509,7 +499,6 @@
           lines.push("");
           lines.push("Phone: " + phoneVal);
           lines.push("Email: " + emailVal);
-          lines.push("Preferred payment: " + paySel.value);
           var notes = $("notes").value.trim();
           if (notes) lines.push("Notes: " + notes);
           lines.push("");
@@ -533,7 +522,6 @@
             payload.append("Event ZIP code", zipVal);
             payload.append("Phone", phoneVal);
             payload.append("email", emailVal);
-            payload.append("Preferred payment", paySel.value);
             if (notes) payload.append("Notes", notes);
             payload.append("Booking details", summary);
             payload.append("_subject", "Booking request " + ref + " — JohnnyEnterprise Event Rentals");

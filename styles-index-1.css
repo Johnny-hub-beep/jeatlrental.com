@@ -277,3 +277,13 @@
 .brand-contact .btn{flex:1 1 0;min-width:0;justify-content:center;padding:14px 8px;font-size:15px;white-space:nowrap}
 .brand-contact .btn svg{width:17px;height:17px;flex:0 0 auto}
 }
+
+/* Header compact Dec 12 */
+.topbar{height:36px}
+.brandbar-in{padding:12px 22px 14px}
+.monogram{width:48px;height:48px}
+.brandbar .brand-name{font-size:clamp(20px,3vw,28px)}
+.brand-sub{font-size:clamp(12px,1.8vw,16px)}
+.brand-slogan{font-size:15px;margin:8px 0 10px}
+.brand-contact .btn{padding:11px 24px;font-size:16px}
+@media(max-width:640px){.brand-contact .btn{padding:12px 8px;font-size:15px}}

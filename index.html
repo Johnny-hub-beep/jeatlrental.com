@@ -625,27 +625,16 @@
           submitBtn.textContent = "Sending…";
           var sent = false;
           try {
-            var payload = new URLSearchParams();
-            payload.append("Booking reference", ref);
-            if (chairQty > 0) payload.append("Chairs", chairText);
-            if (tableQty > 0) payload.append("Tables", tableText);
-            payload.append("Rental dates", prettyDate(dateFrom.value) + " to " + prettyDate(dateTo.value));
-            payload.append("Event ZIP code", zipVal);
-            payload.append("Name", nameVal);
-            payload.append("Phone", phoneVal);
-            payload.append("email", emailVal);
-            if (notes) payload.append("Notes", notes);
-            payload.append("Booking details", summary);
-            payload.append("_subject", "Booking request " + ref + " — JohnnyEnterprise Event Rentals");
-            payload.append("_template", "table");
-            payload.append("_captcha", "false");
-            payload.append("_autoresponse", "Thank you for your booking request with JohnnyEnterprise Event Rentals. Your reference is " + ref + ". Johnny will call you with your quote.");
+            var payload = {"Booking reference":ref,"Rental dates":prettyDate(dateFrom.value)+" to "+prettyDate(dateTo.value),"Event ZIP code":zipVal,"Name":nameVal,"Phone":phoneVal,"email":emailVal,"Booking details":summary,"_subject":"Booking request "+ref+" - JohnnyEnterprise Event Rentals","_template":"table","_captcha":"false","_autoresponse":"Thank you for your booking request with JohnnyEnterprise Event Rentals. Your reference is "+ref+". Johnny will call you with your quote."};
+if (chairQty > 0) payload["Chairs"] = chairText;
+if (tableQty > 0) payload["Tables"] = tableText;
+if (notes) payload["Notes"] = notes;
             var ctrl = new AbortController();
             var timer = setTimeout(function () { ctrl.abort(); }, 15000);
             var res = await fetch("https://formsubmit.co/ajax/johnnyb2bseller@gmail.com", {
               method: "POST",
-              headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
-              body: payload.toString(),
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify(payload),
               signal: ctrl.signal
             });
             clearTimeout(timer);

@@ -642,10 +642,38 @@ if (notes) payload["Notes"] = notes;
           } catch (err) { sent = false; }
           submitBtn.disabled = false;
           submitBtn.textContent = "Request Booking";
+
+          /* If the AJAX service is challenged or unavailable, submit the
+             same data through FormSubmit's standard HTML POST instead of
+             silently leaving the customer with no delivery path. */
+          if (!sent) {
+            var standardForm = document.createElement("form");
+            standardForm.method = "POST";
+            standardForm.action = "https://formsubmit.co/johnnyb2bseller@gmail.com";
+            standardForm.style.display = "none";
+
+            var nextUrl = "https://jeatlrental.com/?booking=received#" + "book";
+            var fields = Object.assign({}, payload, {
+              "_next": nextUrl,
+              "_replyto": emailVal,
+              "_honeypot": ""
+            });
+
+            Object.keys(fields).forEach(function (key) {
+              var input = document.createElement("input");
+              input.type = "hidden";
+              input.name = key;
+              input.value = fields[key];
+              standardForm.appendChild(input);
+            });
+
+            document.body.appendChild(standardForm);
+            standardForm.submit();
+            return;
+          }
+
           if (sendStatus) {
-            sendStatus.textContent = sent
-              ? "Sent automatically to JohnnyEnterprise — no email app needed."
-              : "Auto-send did not go through — please tap \u201cSend by email instead\u201d below.";
+            sendStatus.textContent = "Sent automatically to JohnnyEnterprise — no email app needed.";
           }
 
           $("refOut").textContent = ref;

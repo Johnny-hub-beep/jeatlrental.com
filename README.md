@@ -6,6 +6,7 @@ Live site: https://jeatlrental.com
 What it does
 Shows the rental categories (chairs and tables) with photos
 Lets customers send a booking request with:
+Customer name
 Item quantities and categories
 Rental dates
 Event ZIP code (used to check the delivery zone)

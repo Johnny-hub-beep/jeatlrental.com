@@ -4,13 +4,45 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
     <title>JohnnyEnterprise Event Rentals — Book Chairs &amp; Tables</title>
     <meta name="description" content="Rent chairs and tables from JohnnyEnterprise Event Rentals in Conyers, GA 30094. Send a booking request — no prices online, you get your quote by phone." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jeatlrental.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="JohnnyEnterprise Event Rentals" />
+    <meta property="og:title" content="JohnnyEnterprise Event Rentals — Chair & Table Rentals" />
+    <meta property="og:description" content="Chair and table rentals in Conyers and surrounding Georgia areas. Submit a booking request for a personalized quote." />
+    <meta property="og:url" content="https://jeatlrental.com/" />
+    <meta property="og:image" content="https://jeatlrental.com/hero-table-chairs.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="je-logo-transparent.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "JohnnyEnterprise Event Rentals",
+      "description": "Chair and table rental and delivery service for events in Conyers, Georgia and surrounding areas.",
+      "url": "https://jeatlrental.com/",
+      "telephone": "+1-678-756-7043",
+      "email": "johnnyb2bseller@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Conyers",
+        "addressRegion": "GA",
+        "postalCode": "30094",
+        "addressCountry": "US"
+      },
+      "areaServed": {
+        "@type": "GeoCircle",
+        "name": "Metro Atlanta delivery area"
+      }
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Marcellus&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles-index-1.css?v=20261212p" />
+    <link rel="stylesheet" href="styles-index-1.css?v=20261214d" />
 </head>
   <body>
     <!-- Brand bar -->
@@ -108,7 +140,7 @@
           <div class="step">
             <div class="num" aria-hidden="true">3</div>
             <h3>Confirm &amp; pay</h3>
-            <p>Confirm your full delivery address on that call, then pay with the method you picked.</p>
+            <p>Confirm your full delivery address on that call, then review and agree to the payment terms in your personalized quote.</p>
           </div>
         </div>
       </section>
@@ -238,8 +270,13 @@
           <!-- Contact -->
           <fieldset class="form-group">
             <legend>3 &middot; Your contact for follow-up</legend>
-            <p class="group-note">Phone and email only — that&rsquo;s all we use to reach you with your quote.</p>
-            <div class="grid-2">
+            <p class="group-note">Name, phone, and email help us identify and follow up on your quote.</p>
+            <div class="grid-3">
+              <label class="field">
+                <span>Name</span>
+                <input type="text" id="custName" name="custName" autocomplete="name" placeholder="Your name" required />
+                <span class="err" id="nameErr">Please enter your name.</span>
+              </label>
               <label class="field">
                 <span>Phone number</span>
                 <input type="tel" id="custPhone" name="custPhone" autocomplete="tel" placeholder="(678) 555-0123" required />
@@ -272,7 +309,7 @@
           <div class="form-group">
           <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
             <input type="checkbox" id="agreePolicy" style="width:20px;height:20px;margin-top:2px;flex:none" />
-            <span>I have read and agree to the <a href="delivery-pickup.html" target="_blank" rel="noopener">cancellation and refund policies</a> including the applicable refund deadlines.</span>
+            <span>I have read and agree to the <a href="delivery-pickup.html" target="_blank" rel="noopener">cancellation and refund policies</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>, including the applicable refund deadlines.</span>
           </label>
           <p class="err" id="agreeErr">Please agree to the cancellation and refund policies before sending your request.</p>
         </div>
@@ -481,6 +518,10 @@
           var zipOk = /^\d{5}(-\d{4})?$/.test(zipVal);
           ok = setErr($("zip"), $("zipErr"), !zipOk) && ok;
 
+          var nameVal = $("custName").value.trim();
+          var nameOk = nameVal.length >= 2;
+          ok = setErr($("custName"), $("nameErr"), !nameOk) && ok;
+
           var phoneVal = $("custPhone").value.trim();
           var phoneDigits = phoneVal.replace(/\D/g, "");
           var phoneOk = phoneDigits.length >= 10 && phoneDigits.length <= 15;
@@ -513,6 +554,7 @@
           lines.push("Event ZIP code (delivery zone): " + zipVal);
           lines.push("Full delivery address: to be provided after booking confirmation (on the quote call)");
           lines.push("");
+          lines.push("Name: " + nameVal);
           lines.push("Phone: " + phoneVal);
           lines.push("Email: " + emailVal);
           var notes = $("notes").value.trim();
@@ -538,6 +580,7 @@
             if (tableQty > 0) payload.append("Tables", tableText);
             payload.append("Rental dates", prettyDate(dateFrom.value) + " to " + prettyDate(dateTo.value));
             payload.append("Event ZIP code", zipVal);
+            payload.append("Name", nameVal);
             payload.append("Phone", phoneVal);
             payload.append("email", emailVal);
             if (notes) payload.append("Notes", notes);

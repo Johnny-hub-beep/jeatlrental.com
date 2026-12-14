@@ -618,7 +618,13 @@
 
           var submitBtn = $("submitBtn");
           var sendStatus = $("sendStatus");
-          submitBtn.disabled=true;submitBtn.textContent="Sending...";var sent=false;try{var res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:"6aa419e8-198b-4465-9d4f-69662cec8b37",subject:"Booking request "+ref,name:nameVal,phone:phoneVal,email:emailVal,booking_details:summary})});var data=await res.json().catch(function(){return null});sent=!!(res.ok&&data&&data.success)}catch(err){sent=false}submitBtn.disabled=false;submitBtn.textContent="Request Booking";if(sendStatus){sendStatus.textContent=sent?"Sent automatically to JohnnyEnterprise - Johnny will call you with your quote.":"Auto-send did not go through - tap Send by email below or call (678) 756-7043."});
+          submitBtn.disabled=true;submitBtn.textContent="Sending...";var sent=false;try{var res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:"6aa419e8-198b-4465-9d4f-69662cec8b37",subject:"Booking request "+ref,name:nameVal,phone:phoneVal,email:emailVal,booking_details:summary})});var data=await res.json().catch(function(){return null});sent=!!(res.ok&&data&&data.success)}catch(err){sent=false}submitBtn.disabled=false;submitBtn.textContent="Request Booking";if(sendStatus){sendStatus.textContent=sent?"Sent automatically to JohnnyEnterprise - Johnny will call you with your quote.":"Auto-send did not go through - tap Send by email below or call (678) 756-7043."}
+$("refOut").textContent=ref;$("summaryOut").textContent=summary;
+$("emailBookingBtn").href="mailto:"+BIZ_EMAIL+"?subject="+encodeURIComponent("Booking request "+ref)+"&body="+encodeURIComponent(summary);
+var box=$("confirmBox");box.classList.add("show");box.scrollIntoView({behavior:"smooth",block:"start"});
+toast(sent?"Booking request sent - reference "+ref:"Booking request ready - reference "+ref);
+});
+$("copyBtn").addEventListener("click",function(){if(lastBooking&&navigator.clipboard){navigator.clipboard.writeText(lastBooking.summary).then(function(){toast("Booking details copied.")})}});
 
         /* ---------- Download booking summary ---------- */
         function downloadBlob(blob, filename) {

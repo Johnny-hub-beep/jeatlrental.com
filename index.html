@@ -359,10 +359,10 @@
 
           <!-- Confirmation -->
           <div class="confirm" id="confirmBox" role="status" aria-live="polite">
-            <h3>Your booking request was sent</h3>
+            <h3>Your booking request is ready</h3>
             <p class="ref" id="sendStatus"></p>
             <p class="ref">Booking reference: <strong id="refOut"></strong></p>
-            <div class="addr-note"><strong>Next step:</strong> We have your request — Johnny will call you with your quote. Have your reference ready when we call. Your full delivery address is provided after booking confirmation — Johnny will confirm it with you on the quote call.</div>
+            <div class="addr-note"><strong>Next step:</strong> Send the prepared email to us. Johnny will call you with your quote after he receives and reviews the request. Your full delivery address is provided after booking confirmation — Johnny will confirm it with you on the quote call.</div>
             <div class="summary-box" id="summaryOut"></div>
             <div class="confirm-actions">
               <a class="btn" id="emailBookingBtn" href="#">Send by email instead</a>
@@ -522,13 +522,11 @@
 
         var lastBooking = null;
 
-        /* ---------- Submit: auto-send to Johnny via FormSubmit ---------- */
+        /* ---------- Submit: prepare the request for email ---------- */
         /* The live site is static (GitHub Pages, no server), so the form
-           sends itself to johnnyb2bseller@gmail.com via FormSubmit.
-           First booking from the live site triggers an activation email
-           to that inbox — Johnny must click it once, then all later
-           bookings arrive automatically. The mailto button below stays
-           as a backup if the auto-send fails. */
+           prepares the request for the customer's email app. This avoids
+           sending private booking details through a blocked third-party
+           form service. */
         $("bookingForm").addEventListener("submit", async function (e) {
           e.preventDefault();
           var ok = true;
@@ -618,34 +616,10 @@
 
           lastBooking = { ref: ref, summary: summary };
 
-          // Auto-send: POST the booking to FormSubmit (emails Johnny).
           var submitBtn = $("submitBtn");
           var sendStatus = $("sendStatus");
-          submitBtn.disabled = true;
-          submitBtn.textContent = "Sending…";
-          var sent = false;
-          try {
-            var payload = {"Booking reference":ref,"Rental dates":prettyDate(dateFrom.value)+" to "+prettyDate(dateTo.value),"Event ZIP code":zipVal,"Name":nameVal,"Phone":phoneVal,"email":emailVal,"Booking details":summary,"_subject":"Booking request "+ref+" - JohnnyEnterprise Event Rentals","_template":"table","_captcha":"false","_autoresponse":"Thank you for your booking request with JohnnyEnterprise Event Rentals. Your reference is "+ref+". Johnny will call you with your quote."};
-if (chairQty > 0) payload["Chairs"] = chairText;
-if (tableQty > 0) payload["Tables"] = tableText;
-if (notes) payload["Notes"] = notes;
-            var ctrl = new AbortController();
-            var timer = setTimeout(function () { ctrl.abort(); }, 15000);
-            var res = await fetch("https://formsubmit.co/ajax/johnnyb2bseller@gmail.com", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "Accept": "application/json" },
-              body: JSON.stringify(payload),
-              signal: ctrl.signal
-            });
-            clearTimeout(timer);
-            sent = res.ok;
-          } catch (err) { sent = false; }
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Request Booking";
           if (sendStatus) {
-            sendStatus.textContent = sent
-              ? "Sent automatically to JohnnyEnterprise — no email app needed."
-              : "Online auto-send is unavailable. Tap \u201cSend by email instead\u201d below to send this request.";
+            sendStatus.textContent = "Your request is prepared. Tap \u201cSend by email\u201d below, then send the email to complete the request.";
           }
 
           $("refOut").textContent = ref;
@@ -657,7 +631,7 @@ if (notes) payload["Notes"] = notes;
           var box = $("confirmBox");
           box.classList.add("show");
           box.scrollIntoView({ behavior: "smooth", block: "start" });
-          toast(sent ? "Booking request sent — reference " + ref : "Booking request ready — reference " + ref + ". Please send it by email.");
+          toast("Booking request ready — reference " + ref + ". Please send it by email.");
         });
 
         /* ---------- Copy ---------- */

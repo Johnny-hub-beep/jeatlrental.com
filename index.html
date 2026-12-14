@@ -26,6 +26,20 @@
       "url": "https://jeatlrental.com/",
       "telephone": "+1-678-756-7043",
       "email": "johnnyb2bseller@gmail.com",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday",
+          "https://schema.org/Saturday",
+          "https://schema.org/Sunday"
+        ],
+        "opens": "08:00",
+        "closes": "22:00"
+      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Conyers",
@@ -42,7 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Marcellus&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles-index-1.css?v=20261214d" />
+    <link rel="stylesheet" href="styles-index-1.css?v=20261214e" />
 </head>
   <body>
     <!-- Brand bar -->
@@ -140,8 +154,32 @@
           <div class="step">
             <div class="num" aria-hidden="true">3</div>
             <h3>Confirm &amp; pay</h3>
-            <p>Confirm your full delivery address on that call, then review and agree to the payment terms in your personalized quote.</p>
+            <p>Confirm your full delivery address and accepted payment method on the call, then review the quote and payment terms.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="sec-head">
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What areas do you deliver to?</summary>
+            <p>We deliver in Conyers, Atlanta, Decatur, Covington, Snellville, Lithonia, Loganville, Stone Mountain, Tucker, Duluth, Lawrenceville, Marietta, Sandy Springs, McDonough, Stockbridge, and nearby areas. Enter your event ZIP code and we&rsquo;ll confirm service and the delivery fee with your quote.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you provide setup?</summary>
+            <p>Setup may be available. Mention your setup needs in the booking notes or ask during your quote call so we can confirm availability and any related fee.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When is my booking confirmed?</summary>
+            <p>A request is not a confirmed reservation. We&rsquo;ll check availability and call with your quote. Your reservation is confirmed after you accept the quote and the required deposit or payment is received.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which payment methods do you accept?</summary>
+            <p>We&rsquo;ll confirm the available payment methods, deposit, and payment deadline during your quote call.</p>
+          </details>
         </div>
       </section>
 
@@ -357,6 +395,11 @@
             <p>Conyers, GA 30094</p>
             <p class="sub">Delivery zone checked by your event ZIP code</p>
           </div>
+          <div>
+            <h3>Business hours</h3>
+            <p>Every day, 8:00 AM–10:00 PM</p>
+            <p class="sub">Eastern Time</p>
+          </div>
         </div>
       </section>
 
@@ -374,6 +417,14 @@
         "use strict";
         var BIZ_EMAIL = "johnnyb2bseller@gmail.com";
         var BIZ_PHONE_DISPLAY = "(678) 756-7043";
+        var brandbar = document.querySelector(".brandbar");
+        var compactHeader = window.matchMedia("(max-width: 640px)");
+        function updateCompactHeader() {
+          brandbar.classList.toggle("is-compact", compactHeader.matches && window.scrollY > 80);
+        }
+        window.addEventListener("scroll", updateCompactHeader, { passive: true });
+        window.addEventListener("resize", updateCompactHeader);
+        updateCompactHeader();
 
         function $(id) { return document.getElementById(id); }
         var toastTimer = null;

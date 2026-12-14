@@ -194,6 +194,13 @@
       .contact-card p,.contact-card a.big{margin:0;font-size:19px;font-weight:800;text-decoration:none;color:#F2F5EC;letter-spacing:.01em}
       .contact-card a.big:hover{color:#C8D8B8;text-decoration:none}
       .contact-card .sub{font-size:14px;color:#A9BCA0;font-weight:400;margin-top:6px;line-height:1.5}
+      .faq-list{display:grid;gap:10px}
+      .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 18px}
+      .faq-item summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;font-weight:700;list-style:none}
+      .faq-item summary::-webkit-details-marker{display:none}
+      .faq-item summary::after{content:"+";font-size:22px;color:var(--muted);line-height:1}
+      .faq-item[open] summary::after{content:"−"}
+      .faq-item p{margin:0;padding:0 0 16px;color:var(--ink-soft);max-width:70ch}
       footer{padding:34px 18px 48px;color:var(--ink-soft);font-size:15px;line-height:1.7;text-align:center}
       footer .slogan{font-family:"Marcellus",Georgia,serif;font-style:italic;font-size:19px;color:var(--ink);letter-spacing:.01em}
       footer a{color:var(--ink);font-weight:700;text-underline-offset:3px}
@@ -572,4 +579,65 @@ footer p{max-width:760px;margin-left:auto;margin-right:auto}
     padding:0 8px;
     font-size:14px;
   }
+}
+
+.contact-card{grid-template-columns:repeat(4,minmax(0,1fr))}
+.contact-card > div{padding:4px 16px}
+.contact-card > div:first-child{padding-left:0}
+.contact-card > div + div{border-left:1px solid rgba(200,216,184,.25)}
+.contact-card p,.contact-card a.big{font-size:16px}
+
+@media (max-width:820px){
+  .contact-card{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-card > div{padding:14px 12px}
+  .contact-card > div:nth-child(odd){padding-left:0;border-left:0}
+  .contact-card > div:nth-child(even){border-left:1px solid rgba(200,216,184,.25)}
+  .contact-card > div:nth-child(n+3){border-top:1px solid rgba(200,216,184,.25)}
+  .contact-card > div + div{border-top:0}
+  .contact-card > div:nth-child(n+3){border-top:1px solid rgba(200,216,184,.25)}
+}
+
+@media (max-width:640px){
+  .contact-card{grid-template-columns:1fr}
+  .contact-card > div,
+  .contact-card > div:nth-child(odd),
+  .contact-card > div:nth-child(even){padding:12px 0;border-left:0}
+  .contact-card > div + div{border-top:1px solid rgba(200,216,184,.25)}
+  .contact-card > div:first-child{padding-top:0}
+}
+
+@media (max-width:640px){
+  .brandbar,
+  .brandbar-in,
+  .topbar,
+  .monogram,
+  .brand-name,
+  .brand-sub,
+  .brand-contact .btn{transition:all .18s ease}
+  .brandbar.is-compact .topbar,
+  .brandbar.is-compact .menu summary{height:28px}
+  .brandbar.is-compact .menu nav{top:28px}
+  .brandbar.is-compact .brandbar-in{
+    grid-template-columns:1fr;
+    grid-template-areas:"brand" "contact";
+    row-gap:6px;
+    padding:5px 14px 7px;
+  }
+  .brandbar.is-compact .brand-row{gap:8px}
+  .brandbar.is-compact .monogram{width:32px;height:32px;flex-basis:32px}
+  .brandbar.is-compact .brand-name{font-size:16px}
+  .brandbar.is-compact .brand-sub,
+  .brandbar.is-compact .brand-slogan{display:none}
+  .brandbar.is-compact .brand-contact{gap:7px}
+  .brandbar.is-compact .brand-contact .btn{height:36px;min-height:36px;font-size:13px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .brandbar,
+  .brandbar-in,
+  .topbar,
+  .monogram,
+  .brand-name,
+  .brand-sub,
+  .brand-contact .btn{transition:none}
 }

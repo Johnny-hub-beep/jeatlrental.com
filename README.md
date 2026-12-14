@@ -11,7 +11,7 @@ Item quantities and categories
 Rental dates
 Event ZIP code (used to check the delivery zone)
 Phone number and email
-Preferred payment method and notes
+Optional event or delivery notes
 Creates a booking reference number (for example, JE-2026-XXXXX) and a summary the customer can copy, download or email
 Shows no prices online. Customers get their quote by phone
 Works on phones and computers, in light and dark mode
@@ -19,9 +19,15 @@ Contact
 Phone: (678) 756-7043
 Email: johnnyb2bseller@gmail.com
 Location: Conyers, GA 30094
+Business hours: Every day, 8:00 AM–10:00 PM Eastern Time
 Files
 File	Purpose
-index.html	The whole site: page, styles, script and photos in a single file
+index.html	Main booking page and booking form script
+styles-index-1.css	Main booking page styles
+privacy.html	Privacy policy
+styles-privacy.css	Shared styles for policy and 404 pages
+delivery-pickup.html	Delivery, pickup, cancellation, and refund policy
+404.html	Custom page for broken URLs
 Hosting
 The site is hosted on GitHub Pages and served at jeatlrental.com.
 

@@ -129,6 +129,16 @@
       .step h3{margin:0 0 5px;font-size:16.5px}
       .step p{margin:0;font-size:14.5px;color:var(--ink-soft)}
 
+      /* ---------- Customer reviews ---------- */
+      .review-summary{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+      .review-score{display:grid;justify-items:center;min-width:84px;padding-right:18px;border-right:1px solid var(--line)}
+      .review-score strong{font-family:"Marcellus",Georgia,serif;font-size:38px;line-height:1}
+      .review-stars{color:#F4A340;font-size:18px;letter-spacing:1px;margin-top:7px}
+      .review-details{min-width:0}
+      .review-details strong{font-size:16.5px}
+      .review-details p{margin:3px 0 0;color:var(--muted);font-size:14px}
+      .review-summary .btn{margin-left:auto;white-space:nowrap}
+
       /* ---------- Form ---------- */
       .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
       .form-group{border:0;margin:0 0 26px;padding:0}
@@ -223,6 +233,7 @@
         .contact-card > div + div{border-left:0;border-top:1px solid rgba(200,216,184,.25)}
         .pay-grid{grid-template-columns:1fr 1fr}
         .grid-3{grid-template-columns:1fr}
+        .review-summary{flex-wrap:wrap}
       }
       @media (max-width:560px){
         .grid-2{grid-template-columns:1fr}
@@ -230,6 +241,9 @@
         .brand-contact{margin-left:0}
         .download-strip .btn{margin-left:0}
         .form-card{padding:17px}
+        .review-summary{align-items:flex-start;padding:16px}
+        .review-score{min-width:72px;padding-right:14px}
+        .review-summary .btn{width:100%;margin:2px 0 0}
       }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
